@@ -49,7 +49,7 @@ jobs:
         run: npm run smoke
 
       - name: Deploy to Azure Static Web Apps
-        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 (branch head; the v1 tag is a 2021 commit)
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1 (branch head; the v1 tag is a 2021 commit)
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_CALM_CLIFF_026FB3D10 }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
@@ -141,14 +141,14 @@ jobs:
       pull-requests: write  # posts deployment URL back to the PR
     steps:
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: site-out
           path: out/
 
       - name: Deploy preview to Azure Static Web Apps
         if: github.actor != 'dependabot[bot]'
-        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 (branch head; the v1 tag is a 2021 commit)
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1 (branch head; the v1 tag is a 2021 commit)
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_CALM_CLIFF_026FB3D10 }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
@@ -170,7 +170,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: site-out
           path: out/
@@ -260,7 +260,7 @@ jobs:
     steps:
       - name: Close Pull Request
         if: github.actor != 'dependabot[bot]'
-        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 (branch head; the v1 tag is a 2021 commit)
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1 (branch head; the v1 tag is a 2021 commit)
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_CALM_CLIFF_026FB3D10 }}
           action: "close"
