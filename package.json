@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@giscus/react": "^3.1.0",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.5.1",
     "lucide-react": "^1.85.0",
     "next": "^16.4.6",
     "react": "19.3.1",
