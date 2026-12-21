@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@giscus/react": "^3.1.0",
-    "js-yaml": "^5.5.0",
-    "lucide-react": "^1.79.0",
-    "next": "^16.4.6",
+    "js-yaml": "^5.6.0",
+    "lucide-react": "^1.92.0",
+    "next": "^16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rehype-sanitize": "^6.0.0",
@@ -40,8 +40,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "postcss": "^8.5.33",
+    "eslint-config-next": "16.5.2",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.4",
     "typescript": "^6.0.3"
   }
