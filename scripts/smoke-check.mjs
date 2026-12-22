@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { inlineScriptHashes } from "./inline-scripts.mjs";
+import { cspMetaPattern, htmlFiles, inlineScriptHashes } from "./inline-scripts.mjs";
 
 const rootDir = process.cwd();
 const outDir = path.join(rootDir, "out");
@@ -171,12 +171,27 @@ for (const file of listHtmlFiles(outDir)) {
   }
 }
 
-// The CSP allows inline scripts only by hash (scripts/csp-hashes.mjs, run as
-// postbuild); a script missing from it would be blocked in production.
-const scriptSrc = staticConfig.globalHeaders?.["Content-Security-Policy"]?.match(/script-src [^;]*/)?.[0] ?? "";
-for (const hash of inlineScriptHashes()) {
-  if (!scriptSrc.includes(hash)) {
-    throw new Error(`Inline script ${hash} is not allowed by the exported CSP; run the build so postbuild can hash it.`);
+// Azure Static Web Apps rejects the whole deploy if any header value is over
+// 8,000 characters.
+for (const [name, value] of Object.entries(staticConfig.globalHeaders ?? {})) {
+  if (value.length > 8000) {
+    throw new Error(`Header ${name} is ${value.length} characters; Azure Static Web Apps allows 8,000.`);
+  }
+}
+
+// Each page allows its inline scripts only by hash, in a CSP meta tag that
+// postbuild (scripts/csp-hashes.mjs) adds; a script missing from it would be
+// blocked in production, and a meta tag after a script doesn't cover it.
+for (const file of htmlFiles()) {
+  const content = fs.readFileSync(file, "utf8");
+  const hashes = inlineScriptHashes(content);
+  if (hashes.length === 0) continue;
+  const page = path.relative(outDir, file);
+  const meta = content.match(cspMetaPattern);
+  if (!meta) throw new Error(`${page} has inline scripts but no CSP meta tag; run the build so postbuild can add it.`);
+  if (content.indexOf("<script") < meta.index) throw new Error(`${page} runs a script before its CSP meta tag.`);
+  for (const hash of hashes) {
+    if (!meta[1].includes(hash)) throw new Error(`Inline script ${hash} in ${page} is not allowed by its CSP.`);
   }
 }
 

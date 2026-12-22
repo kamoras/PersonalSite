@@ -55,7 +55,7 @@ export default function Hero() {
           <Image className="portrait" src="/images/ryan.jpg" alt="Ryan Mack" width={240} height={240} priority />
           <div>
             <p className="mnote">
-              <b>Patent granted</b>, Feb 24, 2026. US 12,562,955 B1, on network monitoring across vantage points.
+              <b>Second patent granted</b>, Dec 8, 2026. US 12,826,530 B2, on network monitoring with access link information.
             </p>
           </div>
         </aside>

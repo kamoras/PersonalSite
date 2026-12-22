@@ -69,7 +69,7 @@ public/
   documents/          # Resume PDF and other downloadable assets
 scripts/
   generate-feed.mjs   # RSS feed generation before build
-  csp-hashes.mjs      # Postbuild: allows the export's inline scripts in the CSP by hash
+  csp-hashes.mjs      # Postbuild: adds each page's inline-script hashes as a CSP meta tag
   inline-scripts.mjs  # Shared helper that hashes inline scripts in out/
   smoke-check.mjs     # Static export smoke checks
 ```
@@ -118,7 +118,7 @@ Invalid or incomplete frontmatter fails fast during build-time content loading w
 
 Every PR runs:
 - **Build** — `npm run build` (static export must succeed)
-- **Smoke** — validates the exported homepage, blog, resume PDF + redirect, RSS feed, `.png` social images, in-page footnote links, internal links, and that every inline script is allowed by the exported CSP
+- **Smoke** — validates the exported homepage, blog, resume PDF + redirect, RSS feed, `.png` social images, in-page footnote links, internal links, that every inline script is allowed by its page's CSP, and that no header exceeds Azure's 8,000-character limit
 - **Lint** — ESLint
 - **Lighthouse** — SEO ≥ 90, Accessibility ≥ 90, Best Practices ≥ 90, Performance reported (warn only). Results posted as a PR comment.
 
@@ -126,7 +126,7 @@ Merges to `main` deploy automatically to Azure Static Web Apps. Dependabot patch
 
 ### Content Security Policy
 
-`public/staticwebapp.config.json` holds the headers. A static export can't use per-request nonces, so the `postbuild` step (`scripts/csp-hashes.mjs`) hashes every inline script in `out/` and writes those hashes into the exported config's `script-src`. `'unsafe-inline'` stays only as a fallback for browsers without CSP2; any browser that understands hashes ignores it. When adding a third-party script or endpoint, add its origin to the CSP in `public/staticwebapp.config.json`.
+`public/staticwebapp.config.json` holds the headers. A static export can't use per-request nonces, so the `postbuild` step (`scripts/csp-hashes.mjs`) hashes each page's inline scripts and adds them to that page as a `<meta http-equiv="Content-Security-Policy">` tag, built from the header's `script-src`. The hashes can't go in the header itself: across the site they exceed Azure Static Web Apps' 8,000-character limit on a header value, which fails the deploy. Browsers enforce the header and the meta policy together, so the header's `'unsafe-inline'` doesn't loosen anything; it stays only as a fallback for browsers without CSP2. When adding a third-party script or endpoint, add its origin to the CSP in `public/staticwebapp.config.json`.
 
 ### Privacy
 
