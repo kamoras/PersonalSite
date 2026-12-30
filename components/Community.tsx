@@ -34,7 +34,7 @@ const volunteering = [
   },
 ];
 
-const topics = ["Breaking into tech", "Career growth", "Interview prep", "Resume reviews", "Navigating the industry", "Code & architecture"];
+const topics = ["Breaking into tech", "Career growth", "Interview prep", "Resume reviews", "Navigating the industry", "Code & architecture questions"];
 
 export default function Community() {
   return (
@@ -46,7 +46,7 @@ export default function Community() {
             Free 1:1 sessions for anyone looking to break into software engineering, grow their career, or
             navigate the industry.
           </p>
-          <p className="sub">No catch. Book a time that works for you.</p>
+          <p className="sub">No catch. Grab 30 minutes, bring your questions, and we&rsquo;ll talk it through.</p>
           <ul className="topics" aria-label="Session topics">
             {topics.map((topic) => (
               <li key={topic}>{topic}</li>
